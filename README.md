@@ -88,6 +88,23 @@ listed in `checksums.txt` and has a [build attestation](https://docs.github.com/
 > **macOS:** mcpsh is not notarized yet. Homebrew and `install.sh` take care of it; if you
 > download the archive yourself, run `xattr -d com.apple.quarantine ./mcpsh` once.
 
+**Try an anonymous remote server**
+
+Use [Parallel's public MCP endpoint](https://docs.parallel.ai/integrations/mcp/quickstart)
+to discover and call `web_fetch` with just mcpsh.
+
+```sh
+mcpsh add parallel --url 'https://mcp.parallel.ai/mcp?tools=web_fetch'
+mcpsh parallel
+mcpsh parallel web_fetch --help
+mcpsh parallel web_fetch --urls https://example.com
+```
+
+The default transport is Streamable HTTP and the server is saved in your user config.
+The fetch sends the example URL to Parallel and returns an excerpt from Example Domain.
+If discovery fails, run `mcpsh list --check` to check the connection and verify the URL
+is `https://mcp.parallel.ai/mcp?tools=web_fetch`.
+
 **2. Add a server**
 
 ```sh
